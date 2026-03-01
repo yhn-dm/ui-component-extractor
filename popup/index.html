@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI Component Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <section id="actions">
+    <button id="btn-select" type="button">Select an element</button>
+    <a id="btn-gallery" href="#" class="link-gallery">Open gallery</a>
+    <p id="error-msg" class="error" style="display: none;"></p>
+  </section>
+  <section id="result" class="hidden">
+    <p id="result-label" class="result-label"></p>
+    <label>HTML</label>
+    <textarea id="result-html" readonly></textarea>
+    <label>CSS</label>
+    <textarea id="result-css" readonly></textarea>
+    <div class="result-actions">
+      <button id="btn-copy-html" type="button">Copy HTML</button>
+      <button id="btn-copy-css" type="button">Copy CSS</button>
+      <button id="btn-save" type="button">Save</button>
+    </div>
+  </section>
+  <section id="extractions">
+    <h3>Recent extractions</h3>
+    <ul id="extractions-list"></ul>
+  </section>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

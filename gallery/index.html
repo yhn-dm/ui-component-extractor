@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery — UI Component Extractor</title>
+  <link rel="stylesheet" href="gallery.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Extraction gallery</h1>
+    <p class="subtitle">View and save your extracted components.</p>
+  </header>
+
+  <main class="main">
+    <section id="new-extraction" class="section hidden">
+      <h2>New extraction (not saved)</h2>
+      <p id="new-extraction-url" class="url"></p>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="html">HTML</button>
+        <button type="button" class="tab" data-tab="css">CSS</button>
+        <button type="button" class="tab" data-tab="image">Image</button>
+      </div>
+      <textarea id="new-extraction-content" readonly></textarea>
+      <div id="new-extraction-image" class="screenshot-preview hidden">
+        <div class="image-zoom-control">
+          <label for="new-image-zoom">Zoom image:</label>
+          <select id="new-image-zoom" title="Element display size">
+            <option value="100">100 %</option>
+            <option value="125">125 %</option>
+            <option value="150">150 %</option>
+          </select>
+        </div>
+        <div class="screenshot-image-wrap">
+          <img id="new-screenshot-img" alt="Component preview" />
+        </div>
+        <p id="new-screenshot-message" class="screenshot-message hidden" aria-live="polite"></p>
+        <div class="download-buttons">
+          <button type="button" id="btn-download-new-image">Download (PNG)</button>
+          <button type="button" id="btn-download-new-image-jpeg">Download (JPEG)</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-copy-new">Copy</button>
+        <button type="button" id="btn-save-new">Save to gallery</button>
+      </div>
+    </section>
+
+    <section id="saved-list" class="section">
+      <h2>Saved extractions</h2>
+      <ul id="extractions-list"></ul>
+      <p id="empty-list" class="empty hidden">No saved extraction.</p>
+    </section>
+
+    <section id="detail-panel" class="section detail-panel hidden">
+      <h2>Detail</h2>
+      <p id="detail-url" class="url"></p>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="detail-html">HTML</button>
+        <button type="button" class="tab" data-tab="detail-css">CSS</button>
+        <button type="button" class="tab" data-tab="detail-image">Image</button>
+      </div>
+      <textarea id="detail-content" readonly></textarea>
+      <div id="detail-image" class="screenshot-preview hidden">
+        <div class="image-zoom-control">
+          <label for="detail-image-zoom">Zoom image:</label>
+          <select id="detail-image-zoom" title="Element display size">
+            <option value="100">100 %</option>
+            <option value="125">125 %</option>
+            <option value="150">150 %</option>
+          </select>
+        </div>
+        <div class="screenshot-image-wrap">
+          <img id="detail-screenshot-img" alt="Composant" />
+        </div>
+        <div class="download-buttons">
+          <button type="button" id="btn-download-detail-image">Download (PNG)</button>
+          <button type="button" id="btn-download-detail-image-jpeg">Download (JPEG)</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-copy-detail">Copy</button>
+        <button type="button" id="btn-back-detail">Back to list</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="gallery.js"></script>
+</body>
+</html>

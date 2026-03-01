@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "UI Component & Screen Extractor",
+  "version": "0.1.0",
+  "description": "Select an element on the page and extract its HTML and CSS styles for copy or export.",
+  "permissions": ["activeTab", "tabs", "scripting", "storage", "downloads", "notifications"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Select an element"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  }
+}
